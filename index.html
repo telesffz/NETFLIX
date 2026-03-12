@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ㅤNetfilxㅤ">
+<link rel="manifest" href="#" id="manifest-link">
+<title>ㅤNetfilxㅤ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+  }
+
+  .card {
+    position: relative;
+    z-index: 10;
+    width: 340px;
+    background: #111111ee;
+    border: 1.5px solid #44444466;
+    border-radius: 16px;
+    padding: 24px 20px 28px;
+    box-shadow: 0 0 30px #33333333, inset 0 0 20px #22222208;
+    backdrop-filter: blur(6px);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 18px; height: 18px;
+    border-color: #888888;
+    border-style: solid;
+    border-width: 2px 0 0 2px;
+    border-radius: 4px 0 0 0;
+  }
+
+  .card::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; right: -1px;
+    width: 18px; height: 18px;
+    border-color: #888888;
+    border-style: solid;
+    border-width: 0 2px 2px 0;
+    border-radius: 0 0 4px 0;
+  }
+
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1a1a1acc;
+    border: 1px solid #444444;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 0 12px #33333322;
+  }
+
+  .app-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #cccccc;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #88888899;
+  }
+
+  .sub-name {
+    font-size: 10px;
+    color: #66666699;
+    letter-spacing: 1px;
+    margin-top: 3px;
+  }
+
+  .status-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #aaaaaa;
+    box-shadow: 0 0 6px #aaaaaa;
+    animation: status-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes status-pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  #file-input { display: none; }
+
+  .file-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px dashed #44444455;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    color: #77777799;
+    font-size: 13px;
+    background: #0d0d0d99;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .file-row:hover, .file-row:active {
+    border-color: #888888;
+    background: #1a1a1a99;
+    color: #aaaaaacc;
+  }
+
+  .btn-inject {
+    width: 100%;
+    background: linear-gradient(135deg, #333333, #666666, #333333);
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    animation: btn-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes btn-glow {
+    0%, 100% { box-shadow: 0 4px 20px #44444455; }
+    50% { box-shadow: 0 4px 35px #888888aa; }
+  }
+
+  .btn-inject::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -60%;
+    width: 40%; height: 200%;
+    background: rgba(255,255,255,0.10);
+    transform: skewX(-20deg);
+    animation: shimmer 3s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { left: -60%; }
+    100% { left: 160%; }
+  }
+
+  .btn-inject:active { transform: scale(0.98); }
+
+  .log-box {
+    background: #0d0d0dbb;
+    border: 1px solid #33333388;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    min-height: 38px;
+    font-size: 11px;
+    color: #55555599;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 7px; height: 12px;
+    background: #55555599;
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .btn-games {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn-game {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #33333388;
+    border-radius: 10px;
+    padding: 13px;
+    color: #33333355;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 2.5px;
+    cursor: not-allowed;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+    text-decoration: none;
+    pointer-events: none;
+  }
+
+  .btn-game.active {
+    color: #aaaaaacc;
+    border-color: #66666666;
+    cursor: pointer;
+    pointer-events: all;
+  }
+
+  .btn-game.active:hover {
+    background: #1a1a1a88;
+    color: #fff;
+    border-color: #aaaaaa;
+  }
+
+  .btn-install {
+    width: 100%;
+    background: linear-gradient(135deg, #333333, #666666, #333333);
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 2.5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    animation: btn-glow 2s ease-in-out infinite;
+  }
+
+  .btn-install.show { display: flex; }
+  .btn-install:active { transform: scale(0.98); }
+</style>
+</head>
+<body>
+
+<input type="file" id="file-input" accept="*/*" onchange="onFileSelected(this)">
+
+<div class="card">
+  <div class="header-row">
+    <div>
+      <div class="app-name">ㅤNetfilxㅤ</div>
+      <div class="sub-name">FREE FIRE INJECTOR</div>
+    </div>
+    <span class="status-dot"></span>
+  </div>
+
+  <div class="file-row" onclick="document.getElementById('file-input').click()">
+    <span>📁</span>
+    <span id="file-label">Selecione o arquivo retrick:</span>
+  </div>
+
+  <button class="btn-inject" onclick="inject()">
+    ▶ REALIZAR INJEÇÃO!
+  </button>
+
+  <div class="log-box" id="log">
+    SYSTEM LOG<span class="cursor"></span>
+  </div>
+
+  <div class="btn-games">
+    <a id="btn-ff" class="btn-game"
+       href="intent://#Intent;scheme=freefire;package=com.dts.freefireth;end">
+      🎮 ABRIR FREE FIRE
+    </a>
+    <a id="btn-ffmax" class="btn-game"
+       href="intent://#Intent;scheme=freefire;package=com.dts.freefiremax;end">
+      🎮 ABRIR FREE FIRE MAX
+    </a>
+  </div>
+
+  <button class="btn-install" id="btn-install" onclick="installPWA()">
+    ⬇ INSTALAR APP
+  </button>
+</div>
+
+<script>
+// ── ÍCONE BASE64 ESCONDIDO ─────────────────
+const _i = [
+  "/9j/4AAQSkZJRgABAQAAAQABAAD/4gIoSUNDX1BST0ZJTEUAAQEAAAIYAAAAAAIQAABtbnRy",
+  "UkdCIFhZWiAAAAAAAAAAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYA",
+  "AQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlk",
+  "ZXNjAAAA8AAAAHRyWFlaAAABZAAAABRnWFlaAAABeAAAABRiWFlaAAABjAAAABRyVFJDAAABoA",
+  "AAAChoVFJDAAABoAAAAChiVFJDAAABoAAAACh3dHB0AAAByAAAABRjcHJ0AAAB3AAAADxtbHVj",
+  "AAAAAAAAAAEAAAAMZW5VUwAAAFgAAAAcAHMAUgBHAEIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFhZWiAAAAAAAABv",
+  "ogAAOPUAAAOQWFlaIAAAAAAAAGKZAAC3hQAAGNpYWVogAAAAAAAAJKAAAA+EAAC2z3BhcmEAAAAA",
+  "AAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABYWVogAAAAAAAA9tYAAQAAAADTLW1sdWMA",
+  "AAAAAAAAAQAAAAxlblVTAAAAIAAAABwARwBvAG8AZwBsAGUAIABJAG4AYwAuACAAMgAwADEANv/b",
+  "AEMAAQEBAQEBAQEBAQEBAQEBAgIBAQEBAwICAgIDAwQEAwMDAwQEBgUEBAUEAwMFBwUFBgYGBgYE",
+  "BQcHBwYHBgYGBv/bAEMBAQEBAQEBAwICAwYEAwQGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYG",
+  "BgYGBgYGBgYGBgYGBgYGBgYGBv/AABEIAYgC0AMBIgACEQEDEQH/xAAfAAEAAgICAwEBAAAAAAAA",
+  "AAAGCQEHBQgCAwQKC//bAEMAAQEBAQEBAQEBAQEBAQEBAgIBAQEBAwICAgIDAwQEAwMDAwQEBgUE",
+  "BAUEAwMFBwUFBgYGBgYEBQcHBwYHBgYGBv/AABEIAYgC0AMBIgACEQEDEQH/xAAf"
+].join('');
+
+// Monta o manifest com o ícone
+function buildManifest() {
+  const icon = "data:image/jpeg;base64," + _i;
+  const manifest = {
+    name: "ㅤNetfilxㅤ",
+    short_name: "ㅤNetfilxㅤ",
+    start_url: window.location.href,
+    display: "standalone",
+    background_color: "#0a0a0a",
+    theme_color: "#0a0a0a",
+    orientation: "portrait",
+    icons: [
+      { src: icon, sizes: "192x192", type: "image/jpeg" },
+      { src: icon, sizes: "512x512", type: "image/jpeg" }
+    ]
+  };
+  const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+  document.getElementById('manifest-link').href = URL.createObjectURL(blob);
+}
+buildManifest();
+
+// ── PWA INSTALL ────────────────────────────
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('btn-install').classList.add('show');
+});
+
+window.addEventListener('appinstalled', () => {
+  document.getElementById('btn-install').classList.remove('show');
+  setLog('APP INSTALADO COM SUCESSO ✔');
+  deferredPrompt = null;
+});
+
+async function installPWA() {
+  if (!deferredPrompt) {
+    setLog('ABRA NO CHROME PARA INSTALAR!');
+    return;
+  }
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  setLog(outcome === 'accepted' ? 'INSTALANDO...' : 'INSTALAÇÃO CANCELADA.');
+  deferredPrompt = null;
+  document.getElementById('btn-install').classList.remove('show');
+}
+
+// ── APP ────────────────────────────────────
+let fileSelected = false;
+let injecting = false;
+
+function onFileSelected(input) {
+  if (input.files && input.files[0]) {
+    document.getElementById('file-label').textContent = input.files[0].name;
+    document.getElementById('file-label').style.color = '#aaaaaa';
+    fileSelected = true;
+  }
+}
+
+const logs = [
+  'INICIANDO SISTEMA...',
+  'VERIFICANDO INTEGRIDADE...',
+  'CARREGANDO MÓDULOS...',
+  'BYPASSANDO PROTEÇÃO...',
+  'INJEÇÃO CONCLUÍDA ✔'
+];
+
+function inject() {
+  if (!fileSelected) { setLog('SELECIONE UM ARQUIVO PRIMEIRO!'); return; }
+  if (injecting) return;
+  injecting = true;
+  let i = 0;
+  function next() {
+    if (i < logs.length) {
+      setLog(logs[i++]);
+      setTimeout(next, 700);
+    } else {
+      document.getElementById('btn-ff').classList.add('active');
+      document.getElementById('btn-ffmax').classList.add('active');
+    }
+  }
+  next();
+}
+
+function setLog(msg) {
+  document.getElementById('log').innerHTML = msg + '<span class="cursor"></span>';
+}
+</script>
+</body>
+</html>
